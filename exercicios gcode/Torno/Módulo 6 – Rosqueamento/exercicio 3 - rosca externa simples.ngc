@@ -1,0 +1,54 @@
+%
+(rosca externa)
+(peca bruta 25mm de diametro x 60mm)
+(final 20mm diametro x 60mm)
+(Rosca M20 × 2,5)
+(Comprimento da rosca: 30 mm)
+(CALCULO DIAMETRO MENOR)
+(DI = 20 - [1.22687 × 2,5] = 16.93)
+
+G21(DEFINE METRIC EM MM)
+G18(PLANO XZ)
+G90(COORDENADA ABSOLUTA)
+F100 (DEFINE AVANÇO EM 100MM/MIN)
+M3 S300 (DEFINE SPINDLE EM 300RPM)
+
+G0 X26 Z1
+
+(DESBASTE)
+G71 Q100 X26 Z0 D1 I1 R1
+(D1 DISTANCIA RESTANTE ATE PERFIL APOS DESBASTE)
+(I1 INCREMENTO DE CORTE A CADA PASSADA)
+(R1 DISTANCIA DA FERRAMENTA ENTRE PASSADAS)
+
+(ACABAMENTO)
+G70 Q100 X26 Z0 D1 E0 P1
+(D1 DISTANCIA INICIAL DO ACABAMENTO EM RELACAO AO PERFIL)
+(E0 DISTANCIA FINAL AO PERFIL [ 0 = MEDIDA FINAL])
+(P1 NUMERO DE PASSADAS DE ACABAMENTO)
+
+G1 X20 Z0
+
+(ROSQUEAMENTO)
+G76 P2.5 Z-30 I-0.05 J0.30 K1.535 Q29 H2 R1.0 E1.0 L0
+(p passo da rosca)
+(z comprimento no eixo z)
+(I — Distancia da linha de avanço ate o topo da rosca)
+(J — Profundidade do primeiro passe)
+(K — Profundidade total da rosca)
+(Q — angulo de penetração)
+(H — Passes de acabamento)
+(R - Controla como a profundidade dos passes diminui)
+(E — Comprimento do chanfro de saída)
+(L — Tipo de chanfro [0 = sem chanfro, 1 = chanfro na entreda, 2 = chanfro na saida, 3 = chanfro na entrada e saida])
+
+G0 X0 Z0
+
+M5 (DESLIGA SPINDLE)
+M2 (FINALIZA O PROGRAMA)
+
+O100 SUB
+G1 X20 Z0
+G1 Z-60
+O100 ENDSUB
+%

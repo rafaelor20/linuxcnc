@@ -1,0 +1,31 @@
+%
+(FACEAMENTO PECA BRUTA 50 X 80 MM)
+(FINAL DEVE FICAR COM 50 X 75 MM)
+G21
+G90
+M3 S300
+F100
+
+G0 X-51 Z1
+
+#510 = 0
+#511 = -1
+
+O100 WHILE [#510 GT -5]
+
+    G0 X-51
+    G0 Z#511
+    G1 X0
+
+    G0 Z1 
+
+    #510 = [#510 - 1]
+    #511 = [#511 - 1]
+
+O100 ENDWHILE
+
+G0 X0 Z2
+
+M5
+M30
+%

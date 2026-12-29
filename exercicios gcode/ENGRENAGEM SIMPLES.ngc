@@ -1,0 +1,72 @@
+%
+O0003 (ENGRENAGEM SIMPLES)
+(-------------------------------------------------------)
+( VARIAVEIS DA ENGRENAGEM                               )
+(-------------------------------------------------------)
+#500 = 12.0                 (Numero de dentes)
+#501 = 30.0                 (Raio Interno / Base do dente)
+#502 = 38.0                 (Raio Externo / Topo do dente)
+#503 = [360.0 / #500]       (Passo angular por dente - 30 graus)
+
+(-------------------------------------------------------)
+( CONFIGURACOES INICIAIS                               )
+(-------------------------------------------------------)
+G21 G90 G17 G94
+T1 M06
+M03 S2000
+M08
+
+(-------------------------------------------------------)
+( POSICIONAMENTO INICIAL                                )
+(-------------------------------------------------------)
+#510 = 0.0                  (Angulo inicial)
+(Calcula a coordenada X inicial usando Cosseno)
+#511 = [#501 * COS[#510]]
+(Calcula a coordenada Y inicial usando Seno)
+#512 = [#501 * SIN[#510]]
+
+G00 X#511 Y#512 Z2.0       (Aproxima no ponto inicial do Raio Interno)
+G01 Z0.0 F100              (Desce para a profundidade de corte)
+
+(-------------------------------------------------------)
+( LACO DE REPETICAO - DESENHO DOS DENTES                )
+(-------------------------------------------------------)
+O001 WHILE [#510 LT 360.0]
+
+    (1. Sobe para o topo do dente - Raio Externo)
+    #511 = [#502 * COS[#510]]
+    #512 = [#502 * SIN[#510]]
+    G01 X#511 Y#512 F500
+
+    (2. Avanca o angulo para a largura do topo do dente)
+    #510 = [#510 + [#503 * 0.4]] (Topo ocupa 40% do passo do dente)
+    
+    (3. Caminha pelo topo do dente)
+    #511 = [#502 * COS[#510]]
+    #512 = [#502 * SIN[#510]]
+    G01 X#511 Y#512
+
+    (4. Desce para a base do dente - Raio Interno)
+    #511 = [#501 * COS[#510]]
+    #512 = [#501 * SIN[#510]]
+    G01 X#511 Y#512
+
+    (5. Avanca o angulo para o fundo do dente)
+    #510 = [#510 + [#503 * 0.6]] (Fundo ocupa os 60% restantes do passo)
+
+    (6. Caminha pelo fundo ate a base do proximo dente)
+    #511 = [#501 * COS[#510]]
+    #512 = [#501 * SIN[#510]]
+    G01 X#511 Y#512
+
+O001 ENDWHILE
+
+(-------------------------------------------------------)
+( FINALIZACAO                                           )
+(-------------------------------------------------------)
+G00 Z2.0
+M09 M05
+G53 G00 Z0
+G53 G00 X0 Z0
+M30
+%

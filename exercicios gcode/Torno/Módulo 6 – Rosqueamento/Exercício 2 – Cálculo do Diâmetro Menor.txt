@@ -1,0 +1,7 @@
+Exercício 2 – Cálculo do Diâmetro Menor
+
+Rosca	Diâmetro inicial
+M10 x 1,5	->	d1 = 10−(1.22687×1.5) =~= 8,16mm aprox
+M16 x 2	?	->	d1 = 16−(1.22687×2) =~= 13,55mm aprox
+M20 x 2,5	->	d1 = 20−(1.22687×2,5) =~= mm aprox
+M24 x 3		->	d1 = 24−(1.22687×3) =~= mm aprox

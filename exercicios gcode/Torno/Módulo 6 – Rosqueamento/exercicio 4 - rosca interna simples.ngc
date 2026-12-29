@@ -1,0 +1,31 @@
+%
+(rosca interna)
+(Peça: Furo Ø21 mm)
+(Executar: Rosca M24 × 3)
+
+G21 (define medida em metric mm)
+G18 (DEFINE PLANO XZ)
+G90 (COORDENADA ABSOLUTA)
+F100 (DEFINE AVANÇO EM 100MM/MIN)
+M3 S300 (DEFINE SPINDLE EM 300RPM)
+
+G0 X26 Z2   (aproximacao)
+
+(ROSQUEAMENTO)
+G76 P2.5 Z-30 I-0.05 J0.30 K1.535 Q29 H2 R1.0 E1.0 L0
+(p passo da rosca)
+(z comprimento no eixo z)
+(I — Distancia da linha de avanço ate o topo da rosca)
+(J — Profundidade do primeiro passe)
+(K — Profundidade total da rosca)
+(Q — angulo de penetração)
+(H — Passes de acabamento)
+(R - Controla como a profundidade dos passes diminui)
+(E — Comprimento do chanfro de saída)
+(L — Tipo de chanfro [0 = sem chanfro, 1 = chanfro na entreda, 2 = chanfro na saida, 3 = chanfro na entrada e saida])
+
+G0 X40 Z20
+
+M5
+M30
+%

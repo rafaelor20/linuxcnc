@@ -1,0 +1,67 @@
+o<desbaste> sub
+
+    #<diametroBrutoX> = #1
+    #<diametroFinalX> = #2
+    #<inicioBrutoZ>   = #3
+    #<fimUsinadoZ>    = #4
+    #<passe>          = #5
+
+    ; Folga de segurança para aproximação e retorno rápido (padrão: 1.0 mm, ou definida via #6)
+    #<folga> = 1.0
+    o105 if [#6 GT 0]
+        #<folga> = #6
+    o105 endif
+
+    ; Validação básica dos parâmetros
+    o100 if [#<passe> LE 0]
+        (ABORT, PASSE DEVE SER MAIOR QUE ZERO)
+    o100 endif
+
+    o110 if [#<diametroFinalX> GE #<diametroBrutoX>]
+        (ABORT, DIAMETRO FINAL DEVE SER MENOR QUE O DIAMETRO BRUTO)
+    o110 endif
+
+    o120 if [#<fimUsinadoZ> GE #<inicioBrutoZ>]
+        (ABORT, FIM EM Z DEVE SER MENOR QUE O INICIO EM Z)
+    o120 endif
+
+    ; Posicionamento inicial seguro
+    G90
+    G0 X[#<diametroBrutoX> + #<folga>] Z[#<inicioBrutoZ> + #<folga>]
+
+    ; Inicializa o diâmetro atual com o diâmetro bruto
+    #<xAtual> = #<diametroBrutoX>
+
+    ; Loop de passes de desbaste
+    o200 while [#<xAtual> GT #<diametroFinalX>]
+
+        ; Calcula o diâmetro do próximo passe
+        #<xProximo> = [#<xAtual> - #<passe>]
+
+        ; Evita ultrapassar o diâmetro final
+        o210 if [#<xProximo> LT #<diametroFinalX>]
+            #<xProximo> = #<diametroFinalX>
+        o210 endif
+
+        ; Posiciona no diâmetro do corte (fora da peça em Z)
+        G0 X[#<xProximo>] Z[#<inicioBrutoZ> + #<folga>]
+
+        ; Torneamento longitudinal (avanço de corte até o Z final)
+        G1 Z[#<fimUsinadoZ>]
+
+        ; Afasta no diâmetro para não riscar a peça no retorno rápido
+        G0 X[#<diametroBrutoX> + #<folga>]
+
+        ; Retorna em Z para a posição inicial segura
+        G0 Z[#<inicioBrutoZ> + #<folga>]
+
+        ; Atualiza o diâmetro atual para o próximo ciclo
+        #<xAtual> = #<xProximo>
+
+    o200 endwhile
+
+    ; Garante retorno à posição segura final
+    G0 X[#<diametroBrutoX> + #<folga>] Z[#<inicioBrutoZ> + #<folga>]
+
+o<desbaste> endsub
+

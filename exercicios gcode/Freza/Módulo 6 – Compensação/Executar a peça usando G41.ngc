@@ -1,0 +1,44 @@
+%
+( Criacao de retangulo com laterais #1, comprimento #3 e profundidade #2)
+
+( Criacao de retangulo com G41 )
+
+G21 (MOV EM METRIC MM)
+G17 (PLANO XY)
+G90 (COORDENADA ABSOLUTA)
+
+F1000 (DEFINE AVANCO EM 1000 MM/MIN)
+M3 S300 (LIGA SPINDLE A 300RPM)
+
+(LARGURA X)
+#1 = 50
+
+(comprimento Y)
+#3 = 70
+
+(profundidade)
+#2 = -5
+
+(distancia de aproximacao)
+#10 = 10
+
+G0 X[-#10] Y0 Z10      (POSICIONA ANTES DA PECA)
+
+G1 Z[#2]               (DESCE PARA A PROFUNDIDADE)
+
+G1 X[-#10]             (APROXIMACAO AO CONTORNO)
+
+G41 D01 X0 Y[#3]          (ATIVA COMPENSACAO)
+
+G1 X[#1]               (LADO SUPERIOR)
+G1 Y0                  (LADO DIREITO)
+G1 X0                  (LADO INFERIOR)
+G1 X0 Y[#3]         (TERMINA DO CONTORNO)
+
+G1 G40 X[-#10] Y-10      (SAI DO CONTORNO E CANCELA COMPENSACAO)
+
+G0 Z10
+
+M5
+M30
+%

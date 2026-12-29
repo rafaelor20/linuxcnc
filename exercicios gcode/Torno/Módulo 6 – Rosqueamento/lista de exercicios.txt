@@ -1,0 +1,99 @@
+Exercício 4 – Rosca Interna
+
+Peça:
+
+Furo Ø21 mm
+
+Executar:
+
+Rosca M24 × 3
+
+Objetivo:
+
+Programar ferramenta interna.
+Exercício 7 – Rosca em Dois Diâmetros
+
+Fabricar:
+
+Primeiro trecho
+
+M20 × 2,5
+
+Segundo trecho
+
+M16 × 2
+
+Objetivo:
+
+Trocar perfil mantendo concentricidade.
+
+Exercício 9 – Rosca Utilizando G92
+
+Executar a mesma peça do exercício anterior utilizando:
+
+G92
+
+Comparar:
+
+Tempo
+Facilidade de programação
+Número de linhas
+Exercício 10 – Rosca BSP
+
+Fabricar:
+
+Rosca BSP 1/2"
+
+Objetivos:
+
+Pesquisar dimensões da norma.
+Programar a usinagem.
+Conferir utilizando calibrador.
+Exercício 11 – Rosca Trapezoidal
+
+Fabricar:
+
+Tr20 × 4
+
+Objetivo:
+
+Utilizar ferramenta trapezoidal.
+Ajustar profundidade corretamente.
+Exercício 12 – Eixo Roscado Completo
+
+Peça bruta:
+
+Ø40 × 150 mm
+
+Fabricar:
+
+Faceamento
+Ø35 × 30 mm
+Ø30 × 40 mm
+Chanfro 2 × 45°
+Canal de alívio
+Rosca M30 × 3,5
+Raio R3
+Corte final
+Exercício Desafio
+
+Projetar e fabricar um parafuso de fixação contendo:
+
+Cabeça cilíndrica Ø40 × 10 mm
+Corpo Ø20 mm
+Rosca M20 × 2,5
+Comprimento útil de 60 mm
+Chanfro de entrada
+Canal de alívio
+Comprimento total de 90 mm
+
+Após a fabricação, verificar:
+
+diâmetro externo da rosca;
+passo da rosca com pente de roscas;
+concentricidade;
+comprimento roscado;
+qualidade superficial;
+acoplamento com uma porca padrão.
+
+Essa sequência permite praticar desde a leitura de desenhos e cálculos básicos até o uso de ciclos automáticos como G76, abrangendo os tipos de rosca mais comuns encontrados na indústria.

@@ -1,0 +1,72 @@
+o<desbaste_interno> sub
+
+    #<diametroInicialX> = #1
+    #<diametroFinalX>   = #2
+    #<inicioBrutoZ>     = #3
+    #<fimUsinadoZ>      = #4
+    #<passe>            = #5
+
+    ; Folga de segurança para aproximação e retorno rápido (padrão: 1.0 mm, ou definida via #6)
+    #<folga> = 1.0
+    o105 if [#6 GT 0]
+        #<folga> = #6
+    o105 endif
+
+    ; Ajusta folga se o furo inicial for muito pequeno para evitar diâmetro negativo
+    o107 if [#<folga> GE #<diametroInicialX>]
+        #<folga> = [#<diametroInicialX> / 2]
+    o107 endif
+
+    ; Validação básica dos parâmetros
+    o100 if [#<passe> LE 0]
+        (ABORT, PASSE DEVE SER MAIOR QUE ZERO)
+    o100 endif
+
+    o110 if [#<diametroFinalX> LE #<diametroInicialX>]
+        (ABORT, DIAMETRO FINAL DEVE SER MAIOR QUE O DIAMETRO INICIAL NO DESBASTE INTERNO)
+    o110 endif
+
+    o120 if [#<fimUsinadoZ> GE #<inicioBrutoZ>]
+        (ABORT, FIM EM Z DEVE SER MENOR QUE O INICIO EM Z)
+    o120 endif
+
+    ; Posicionamento inicial seguro (em Z à frente da peça e em X com folga para o centro do pré-furo)
+    G90
+    G0 X[#<diametroInicialX> - #<folga>] Z[#<inicioBrutoZ> + #<folga>]
+
+    ; Inicializa o diâmetro atual com o diâmetro inicial do pré-furo
+    #<xAtual> = #<diametroInicialX>
+
+    ; Loop de passes de desbaste interno
+    o200 while [#<xAtual> LT #<diametroFinalX>]
+
+        ; Calcula o diâmetro do próximo passe (expande o diâmetro interno)
+        #<xProximo> = [#<xAtual> + #<passe>]
+
+        ; Evita ultrapassar o diâmetro final desejado
+        o210 if [#<xProximo> GT #<diametroFinalX>]
+            #<xProximo> = #<diametroFinalX>
+        o210 endif
+
+        ; Posiciona no diâmetro do corte (fora da peça em Z)
+        G0 X[#<xProximo>] Z[#<inicioBrutoZ> + #<folga>]
+
+        ; Torneamento longitudinal interno (avanço de corte G1 até o Z final)
+        G1 Z[#<fimUsinadoZ>]
+
+        ; Afasta a ferramenta em direção ao centro para não riscar a parede usinada no retorno rápido
+        G0 X[#<xProximo> - #<folga>]
+
+        ; Retorna em Z para fora do furo (posição segura com folga)
+        G0 Z[#<inicioBrutoZ> + #<folga>]
+
+        ; Atualiza o diâmetro atual para o próximo ciclo
+        #<xAtual> = #<xProximo>
+
+    o200 endwhile
+
+    ; Retorno final de segurança para a posição inicial
+    G0 X[#<diametroInicialX> - #<folga>] Z[#<inicioBrutoZ> + #<folga>]
+
+o<desbaste_interno> endsub
+

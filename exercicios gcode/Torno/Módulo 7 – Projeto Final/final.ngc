@@ -1,0 +1,121 @@
+%
+(peca bruta 40mm diametro x 120mm)
+(1 degrau 30mm x 40mm)
+(2 degrau 20mm x 30mm)
+(3 degrau 14mm x 40mm)
+
+G21 (DEFINE USO EM METRIC EM MM)
+G18 (PLANO XZ)
+G90 (COORDENADA ABSOLUTA)
+F1000 (DEFINE AVANCO 1000MM/MIN)
+M3 S300 (LIGA SPINDLE A 300RPM)
+
+G0 X-42 Z10
+
+(FACEAR PECA DE 120MM PARA 110M)
+
+#110 = 10(COMPRIMENTO FINAL)
+
+O001 WHILE [#110 GT 0]
+G1 Z[#110-1]
+G1 X0 (PASSE REMOVENDO 1MM DE MATERIAL)
+
+G1 Z[#110+1]
+G1 X41
+
+#110 = [#110 - 1]
+
+O001 ENDWHILE
+
+(PECA FACEADA COM 110MM DE COMPRIMENTO)
+
+(DESBASTE DE 40MM PARA 30MM DE DIAMETRO)
+
+G1 X41 Z1
+#30 = 40(DIAMETRO 3 FINAL)
+
+O002 WHILE [#30 GT 30]
+
+G1 X[#30-1]
+G1 Z-111
+
+G1 X[#30]
+G1 Z1
+
+#30 = [#30-1]
+
+O002 ENDWHILE
+
+(EIXO DESBASTADO COM 30MM DE DIAMETRO)
+
+(DESBASTE DE 20MM  DE DIAMETRO)
+
+G1 X31 Z1
+#20 = 30(DIAMETRO 2 FINAL)
+
+O003 WHILE [#20 GT 20]
+
+G1 X[#20-1]
+G1 Z-70
+
+G1 X[#20]
+G1 Z1
+
+#20 = [#20-1]
+
+O003 ENDWHILE
+
+G1 X21 Z1
+#14 = 20(DIAMETRO 1 FINAL)
+
+O004 WHILE [#14 GT 14]
+
+G1 X[#14-1]
+G1 Z-40
+
+G1 X[#14]
+G1 Z1
+
+#14 = [#14-1]
+
+O004 ENDWHILE
+
+G1 X26 Z1
+
+(FAZER PRIMEIRO CHANFRO 1X45)
+G1 X19 Z-40
+G1 X20 Z-41
+
+(FAZER RAIO R3)
+G1 X21 Z-69
+G1 X20 Z-70
+G2 X23 Z-73 R3
+G1 X30 Z-73 
+
+(FAZER SEGUNDO CHANFRO 2X45)
+G1 X32 Z-108
+G1 X30 Z-108
+G1 X28 Z-110
+
+G1 X32
+G1 Z1
+
+(FAZER ROSCA)
+
+G1 X14
+(ROSQUEAMENTO M14 x 1.5)
+G76 P1.5 Z-20 I-0.05 J0.30 K1.84 Q29 H2 R1.0 E1.0 L3
+(p passo da rosca)
+(z comprimento no eixo z)
+(I — Distancia da linha de avanço ate o topo da rosca)
+(J — Profundidade do primeiro passe)
+(K — Profundidade total da rosca)
+(Q — angulo de penetração)
+(H — Passes de acabamento)
+(R - Controla como a profundidade dos passes diminui)
+(E — Comprimento do chanfro de saída)
+(L — Tipo de chanfro [0 = sem chanfro, 1 = chanfro na entreda, 2 = chanfro na saida, 3 = chanfro na entrada e saida])
+
+M5
+M30
+%

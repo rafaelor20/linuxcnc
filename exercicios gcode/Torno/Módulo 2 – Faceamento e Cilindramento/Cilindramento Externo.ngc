@@ -1,0 +1,33 @@
+%
+( Cilindramento Externo: usinar Ø40 x 50 mm a partir de peça Ø50m x 80 mm)
+G21 (USA MTETRIC EM MM)
+G90 (USA COORDENADA ABSOLUTA)
+M3 S300(LIGA SPINDLE A 3000RPM)
+F100 (DEFINE AVANÇO A 100MM/MIN)
+G0 X51 Z1 (MOVE FERRAMENTA PARA PROX DA PEÇA)
+
+(------)
+(remova 1mm de material a cada avanço até que a peça de Ø50mm de diametro fique com Ø40mm)
+#510 = 50 (diametro)
+#511 = -1 (profundidade do corte)
+
+O001 WHILE [#510 GT 40]
+
+G0 X[#510 - 1] (inicial sendo X49)
+G1 Z-50 (mov de corte removendo 1mm de material da peça)
+
+G0 X51
+G0 Z1
+
+#510 = [#510 - 1]
+#511 = [#511 - 1]
+
+O001 ENDWHILE
+
+(------)
+
+M5 (DESLIGA SPINDLE)
+M30 (DESLIGA O PROGRAMA)
+%
+
+

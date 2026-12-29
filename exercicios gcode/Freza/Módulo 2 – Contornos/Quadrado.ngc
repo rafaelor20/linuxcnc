@@ -1,0 +1,35 @@
+%
+( Criacao de quandrado com tamanho #1 e profundidade #2)
+
+G21 (MOV EM METRIC MM)
+G17 (PLANO XY)
+G90 (COORDENADA ABSOLUTA)
+
+F1000 (DEFINE AVANCO EM 1000 MM/MIN)
+M3 S300 (LIGA SPINDLE A 300RPM)
+
+(tamanho)
+#1 = 5
+
+(profundidade)
+#2 = -5
+
+G0 X0 Y0 Z10 (MOV INICIAL)
+
+G1 Z[#2]
+
+G1 X[#1]
+
+G1 Y[#1]
+
+G1 X0
+
+G1 Y0
+
+G1 Z10
+
+M5
+M30
+%
+
+

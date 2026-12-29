@@ -1,0 +1,18 @@
+Exercício 3 – Rosca Externa Simples
+
+Material bruto:
+
+Ø22 × 80 mm
+
+Fabricar:
+
+Corpo Ø20 mm
+Comprimento 60 mm
+Rosca M20 × 2,5
+Comprimento da rosca: 30 mm
+
+Operações:
+
+Cilindramento
+Canal de alívio
+Rosca

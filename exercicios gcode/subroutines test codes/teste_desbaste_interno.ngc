@@ -1,0 +1,23 @@
+%
+(Exemplo de teste para desbaste interno / mandrilhamento)
+G21 G90 G18 (Milimetros, Coordenadas Absolutas, Plano XZ de Torno)
+
+F120 (Avanco de usinagem interna)
+
+; Posicao inicial de aproximacao fora da peca
+G0 X0 Z10
+
+; Chamada da subrotina de desbaste interno:
+; [1] Diametro do pre-furo inicial: 16 mm
+; [2] Diametro final interno desejado: 26 mm
+; [3] Inicio em Z: 0 mm
+; [4] Fim em Z (profundidade): -20 mm
+; [5] Passe no diametro: 1.5 mm
+o<desbaste_interno> call [16] [26] [0] [-20] [1.5]
+
+; Recuo seguro para fora
+G0 X0 Z20
+
+M30
+%
+

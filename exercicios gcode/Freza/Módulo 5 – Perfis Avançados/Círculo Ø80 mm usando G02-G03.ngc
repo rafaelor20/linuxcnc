@@ -1,0 +1,29 @@
+%
+(Circulo Ø80 mm, profundidade 8 mm)
+G90 (COORDENADA ABSOLUTA)
+G21 (USA METRIC EM MM)
+
+F1000 (DEFINE AVANCO EM 1000MM/MIN)
+M3 S300 (LIGA SPINDLE A 300 RPM)
+
+#1 = 80 (DIAMETRO)
+
+#2 = 0 (PROFUNDIDADE)
+
+#10 = 0   (Centro X)
+#11 = 0   (Centro Y)
+
+G0 X0 Y0 Z5
+
+G1 Z[-#2]
+G1 X[#10]
+G1 Z[5]
+
+G1 X[#10 + #1]
+G1 Z[-#2]
+G2 X[#10 + #1] Y#11 I[#10 - #1] J0
+G1 Z5
+
+M5
+M30
+%

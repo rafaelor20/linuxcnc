@@ -1,0 +1,55 @@
+%
+(Acabamento com G70 apos G71)
+(peca bruta 65mm diametro x 60mm)
+(peca final 60mm diametro x 60mm)
+
+G21 (DEFINE USO METRICO EM MM)
+G18 (PLANO XZ)
+G90 (DEFINE COORDENADA ABSOLUTA)
+
+F100 (DEFINE AVANCO EM 100 MM/MIN)
+M3 S300 (LIGA SPINDLE A 300 RPM)
+
+G0 X66 Z2 (POSICAO INICIAL)
+
+(Desbaste)
+G71 Q100 X66 Z2 D1 I1 R1
+
+(Parametros)
+(Q100  Subrotina O100 contendo o perfil.)
+(X66   Posicao inicial em X do ciclo. Opcional.)
+(Z2    Posicao inicial em Z do ciclo. Opcional.)
+(D1    Distancia restante ate o perfil apos o desbaste.)
+(I1    Incremento de corte de cada passada.)
+(R1    Distancia de retracao da ferramenta entre passadas.)
+
+(Acabamento)
+G70 Q100 X66 Z2 D0.5 E0 P1
+
+(Parametros)
+(Q100  Subrotina O100 contendo o perfil.)
+(X66   Posicao inicial em X. Opcional.)
+(Z2    Posicao inicial em Z. Opcional.)
+(D0.5  Distancia inicial do acabamento em relacao ao perfil.)
+(E0    Distancia final ao perfil [0 = medida final].)
+(P1    Numero de passadas de acabamento.)
+
+G0 X0 Z0
+
+M5 (DESLIGA SPINDLE)
+M2 (FINALIZA O PROGRAMA)
+
+O100 SUB (INICIO DA SUBROTINA)
+
+G0 X60 Z0 (G0 E ACEITO. O G71/G70 O INTERPRETA COMO G1.)
+G1 Z-60
+
+O100 ENDSUB (FIM DA SUBROTINA)
+
+(COMO CRIAR OUTRAS SUBROTINAS?)
+(EXEMPLO:)
+(O200 SUB)
+(  G1 X50 Z0)
+(O200 ENDSUB)
+
+%

@@ -1,0 +1,51 @@
+o<faceamento> sub
+
+	#<larguraX> = #1
+    #<inicioBrutoZ> = #2
+	#<fimUsinadoZ> = #3
+	#<passe> = #4
+	
+	; Validação básica
+    o100 if [#<passe> LE 0]
+        (ABORT, PASSE DEVE SER MAIOR QUE ZERO)
+    o100 endif
+
+    ; Posicionamento inicial
+    G90
+    G0 X[#<larguraX>] Z[#<inicioBrutoZ>]
+
+    ; Inicializa Z
+    #<zAtual> = #<inicioBrutoZ>
+
+    ; Loop de passes
+    o200 while [#<zAtual> GT #<fimUsinadoZ>]
+
+        ; Faceia do diâmetro externo até o centro
+        G1 X0
+
+        ; Retorna para fora
+        G0 X[#<larguraX>]
+
+        ; Próximo passe
+        #<zProximo> = [#<zAtual> - #<passe>]
+
+        ; Evita ultrapassar o Z final
+        o210 if [#<zProximo> LT #<fimUsinadoZ>]
+            #<zProximo> = #<fimUsinadoZ>
+        o210 endif
+
+        G0 Z[#<zProximo>]
+
+        #<zAtual> = #<zProximo>
+
+    o200 endwhile
+
+    ; Garante uma passada exatamente na posição final
+    G0 X[#<larguraX>]
+    G0 Z[#<fimUsinadoZ>]
+    G1 X0
+
+    ; Retorno
+    G0 X[#<larguraX>]
+
+o<faceamento> endsub

@@ -1,0 +1,23 @@
+%
+(Exemplo de teste para desbaste longitudinal em diametro)
+G21 G90 G18 (Milimetros, Coordenadas Absolutas, Plano XZ de Torno)
+
+F150 (Avanco de usinagem)
+
+; Posicao inicial afastada
+G0 X50 Z10
+
+; Chamada da subrotina:
+; [1] Diametro bruto inicial: 40 mm
+; [2] Diametro final usinado: 30 mm
+; [3] Inicio em Z: 0 mm
+; [4] Fim em Z: -15 mm
+; [5] Passe no diametro: 2 mm (1 mm por lado no raio)
+o<desbaste_diametro> call [40] [30] [0] [-15] [2]
+
+; Afastamento de seguranca
+G0 X50 Z10
+
+M30
+%
+

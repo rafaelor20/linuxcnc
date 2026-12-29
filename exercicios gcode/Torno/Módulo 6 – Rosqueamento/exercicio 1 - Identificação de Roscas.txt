@@ -1,0 +1,19 @@
+Exercício 1 – Identificação de Roscas
+
+Objetivo:
+
+Identificar em um desenho técnico:
+Diâmetro nominal
+Passo
+Comprimento da rosca
+Sentido da rosca
+Tipo de rosca
+
+seguindo roscas na imagem exercicio1.png
+
+rosca a:
+diametro nominal:	10mm
+passo: 1,5
+comprimento da rosca: 24mm
+sentido da rosca: direita ou sentido horário
+tipo de rosca: métrica
